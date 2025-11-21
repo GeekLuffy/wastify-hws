@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 38%;
+    --radius: 0.5rem;
+    --chart-1: 217 91% 38%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 142 70% 45%;
+    --chart-4: 24 95% 53%;
+    --chart-5: 48 96% 53%;
+    --header-height: 70px;
+    --footer-height: 66px;
+    --scrollbar-bg: rgba(0, 0, 0, 0.05);
+    --scrollbar-thumb: rgba(30, 64, 175, 0.4);
+    --scrollbar-thumb-hover: rgba(30, 64, 175, 0.6);
+  }
+
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 38%;
+    --chart-1: 217 91% 38%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 142 70% 45%;
+    --chart-4: 24 95% 53%;
+    --chart-5: 48 96% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-white text-foreground;
+  }
+}
+
+@layer components {
+  .eco-gradient {
+    @apply bg-gradient-to-r from-[#19B85C] to-[#0693E3];
+  }
+
+  .gov-gradient {
+    @apply bg-gradient-to-r from-gov-primary to-gov-secondary;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+  
+  .glass-effect {
+    @apply bg-white/95 backdrop-blur-md border border-gray-200 shadow-md;
+  }
+  
+  .animated-gradient-bg {
+    background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%);
+  }
+
+  .header-link {
+    @apply relative px-3 py-2 rounded-md transition-all duration-200 hover:bg-blue-50 flex items-center gap-2 text-gray-700 hover:text-gov-primary font-medium;
+  }
+  
+  .header-link.active {
+    @apply bg-blue-50 text-gov-primary;
+  }
+  
+  .header-link.active::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-gov-primary rounded-full;
+  }
+
+  .gov-card {
+    @apply bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .gov-section {
+    @apply py-16 px-4;
+  }
+
+  .gov-heading {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 mb-4;
+  }
+
+  .gov-subheading {
+    @apply text-xl md:text-2xl font-semibold text-gray-800 mb-3;
+  }
+
+  .gov-text {
+    @apply text-gray-600 leading-relaxed;
+  }
+
+}
+
+/* Removed heavy gradient animation for better performance */
+
+@layer utilities {
+  .mask-linear-gradient {
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox scrollbar styles */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
+}
+
+/* Specific styles for the chat container */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #19B85C, #0693E3);
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #19B85C 20%, #0693E3 80%);
+}
